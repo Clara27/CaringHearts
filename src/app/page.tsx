@@ -12,6 +12,7 @@ import { Footer } from "@/components/footer";
 import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
 import { BackToTopButton } from "@/components/back-to-top-button";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 
 const services = [
   {
@@ -106,18 +107,18 @@ const careTeam = [
     hint: 'male caregiver asian'
   },
   {
-    name: 'Emily Rodriguez, HHA',
-    specialization: 'Companion & Personal Care',
-    experience: '10 Years',
-    image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    hint: 'senior male nurse'
-  },
-  {
     name: 'David Smith, LPN',
     specialization: 'Medication Management',
     experience: '15 Years',
     image: 'https://images.pexels.com/photos/5648403/pexels-photo-5648403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
     hint: 'latina health aide'
+  },
+  {
+    name: 'Emily Rodriguez, HHA',
+    specialization: 'Companion & Personal Care',
+    experience: '10 Years',
+    image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    hint: 'senior male nurse'
   }
 ];
 
@@ -126,8 +127,9 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-dvh bg-background text-foreground">
       <Header />
-      <main className="flex-grow">
-        <section className="relative w-full h-dvh min-h-[700px] flex items-center justify-center">
+      <main className="flex-grow pt-20">
+       <Breadcrumbs userType="family" />
+        <section className="relative w-full h-[calc(100dvh-5rem)] min-h-[640px] flex items-center justify-center">
           <div className="absolute inset-0 z-0 overflow-hidden">
             <video
                 src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4"

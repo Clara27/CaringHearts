@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -12,8 +13,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
+import { Breadcrumbs } from './breadcrumbs';
 
 const assessmentSchema = z.object({
   mobility: z.string().min(1, 'Please select a mobility level.'),
@@ -78,7 +79,7 @@ export function CareAssessmentTool() {
 
   const prev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step - 1);
+      setCurrentStep(step => step + 1);
     }
   };
 
@@ -94,20 +95,22 @@ export function CareAssessmentTool() {
     setCurrentStep(step => step + 1); // Move to a final "Thank You" screen
   };
 
-  const progress = ((currentStep) / (steps.length -2)) * 100;
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Care Assessment', href: '/#assessment' },
+    ...steps.slice(0, currentStep + 1).map((step, index) => ({
+      label: step.title,
+      href: `/assessment#step-${index + 1}`,
+      isCurrent: index === currentStep,
+    })),
+  ];
+
 
   return (
     <Card className="w-full max-w-3xl mx-auto shadow-2xl">
       <CardHeader>
-        <CardTitle className="text-center text-3xl font-headline">{steps[currentStep].title}</CardTitle>
-        {currentStep < steps.length -1 && (
-          <>
-            <Progress value={progress} className="w-full mt-4" />
-            <CardDescription className="text-center pt-2">
-              Step {currentStep + 1} of {steps.length - 1}
-            </CardDescription>
-          </>
-        )}
+        <Breadcrumbs items={breadcrumbItems} isProgressIndicator />
+        <CardTitle className="text-center text-3xl font-headline pt-4">{steps[currentStep].title}</CardTitle>
       </CardHeader>
 
       <Form {...form}>
