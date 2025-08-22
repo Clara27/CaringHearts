@@ -64,15 +64,15 @@ const techFeatures = [
     icon: <LayoutDashboard className="w-12 h-12 text-primary" />,
     title: "Family Portal",
     description: "Access care notes, schedules, and communicate directly with caregivers through our secure online portal.",
-    imageSrc: "https://images.pexels.com/photos/7671167/pexels-photo-7671167.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    imageHint: "dashboard analytics"
+    imageSrc: "https://images.pexels.com/photos/7551673/pexels-photo-7551673.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageHint: "family using tablet"
   },
   {
     icon: <Tablet className="w-12 h-12 text-primary" />,
     title: "Medication Tracking",
     description: "Our app provides timely reminders and logs every dose, ensuring medication is managed accurately.",
-    imageSrc: "https://images.pexels.com/photos/6803623/pexels-photo-6803623.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    imageHint: "mobile app screen"
+    imageSrc: "https://images.pexels.com/photos/4197908/pexels-photo-4197908.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageHint: "medication reminder app"
   },
   {
     icon: <Siren className="w-12 h-12 text-primary" />,
