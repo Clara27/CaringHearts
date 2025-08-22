@@ -97,14 +97,14 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <section className="relative w-full h-dvh min-h-[700px] flex items-center justify-center">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="https://placehold.co/1920x1080.png"
-              alt="Happy senior citizen receiving care at home"
-              data-ai-hint="happy senior home"
-              fill
-              className="object-cover"
-              priority
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <video
+                src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4"
+                className="w-full h-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
             />
             <div className="absolute inset-0 bg-black/50" />
           </div>
@@ -277,5 +277,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
