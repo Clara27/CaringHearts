@@ -70,7 +70,7 @@ export function ConsultationForm() {
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input id="name" placeholder="John Doe" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -83,7 +83,7 @@ export function ConsultationForm() {
                 <FormItem>
                   <FormLabel>Email Address</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
+                    <Input id="email" type="email" placeholder="john.doe@example.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -96,7 +96,7 @@ export function ConsultationForm() {
                 <FormItem>
                   <FormLabel>Phone Number</FormLabel>
                   <FormControl>
-                    <Input placeholder="(123) 456-7890" {...field} />
+                    <Input id="phone" type="tel" placeholder="(123) 456-7890" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -109,7 +109,7 @@ export function ConsultationForm() {
                 <FormItem>
                   <FormLabel>How can we help? (Optional)</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Tell us a bit about your needs..." className="resize-none" {...field} />
+                    <Textarea id="message" placeholder="Tell us a bit about your needs..." className="resize-none" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

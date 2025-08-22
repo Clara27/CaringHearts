@@ -5,6 +5,7 @@ import { HeartHandshake, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { AccessibilityMenu } from './accessibility-menu';
 
 const navLinks = [
   { href: '#services', label: 'Services' },
@@ -33,56 +34,58 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden md:block">
-          <Button
-            size="lg"
-            className="bg-accent text-accent-foreground hover:bg-accent/90"
-          >
-            Get Started
-          </Button>
-        </div>
-        <div className="md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
-                <div className="p-6 h-full flex flex-col">
-                  <div className="mb-8">
-                    <Link href="/" className="flex items-center gap-2">
-                      <HeartHandshake className="h-8 w-8 text-primary" />
-                      <span className="font-headline text-2xl font-bold text-primary">Caring Hearts</span>
-                    </Link>
-                  </div>
-                  <nav className="flex flex-col gap-6">
-                    {navLinks.map((link) => (
-                      <SheetClose asChild key={link.href}>
-                         <Link
-                          href={link.href}
-                          className="text-xl font-body text-foreground/80 transition-colors hover:text-foreground"
-                          prefetch={false}
-                        >
-                          {link.label}
+        <div className="flex items-center gap-2">
+            <div className="hidden md:block">
+            <Button
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+                Get Started
+            </Button>
+            </div>
+            <div className="md:hidden">
+            <Sheet>
+                <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open Menu</span>
+                </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+                    <div className="p-6 h-full flex flex-col">
+                    <div className="mb-8">
+                        <Link href="/" className="flex items-center gap-2">
+                        <HeartHandshake className="h-8 w-8 text-primary" />
+                        <span className="font-headline text-2xl font-bold text-primary">Caring Hearts</span>
                         </Link>
-                      </SheetClose>
-                    ))}
-                  </nav>
-                  <div className="mt-auto">
-                    <SheetClose asChild>
-                       <Button
-                          size="lg"
-                          className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                        >
-                          Get Started
-                        </Button>
-                    </SheetClose>
-                  </div>
-                </div>
-            </SheetContent>
-          </Sheet>
+                    </div>
+                    <nav className="flex flex-col gap-6">
+                        {navLinks.map((link) => (
+                        <SheetClose asChild key={link.href}>
+                            <Link
+                            href={link.href}
+                            className="text-xl font-body text-foreground/80 transition-colors hover:text-foreground"
+                            prefetch={false}
+                            >
+                            {link.label}
+                            </Link>
+                        </SheetClose>
+                        ))}
+                    </nav>
+                    <div className="mt-auto">
+                        <SheetClose asChild>
+                        <Button
+                            size="lg"
+                            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                            >
+                            Get Started
+                            </Button>
+                        </SheetClose>
+                    </div>
+                    </div>
+                </SheetContent>
+            </Sheet>
+            </div>
         </div>
       </div>
     </header>

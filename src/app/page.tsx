@@ -9,6 +9,7 @@ import { CareAssessmentTool } from "@/components/care-assessment-tool";
 import { Pricing } from "@/components/pricing";
 import { Footer } from "@/components/footer";
 import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
+import { AccessibilityMenu } from "@/components/accessibility-menu";
 
 const services = [
   {
@@ -149,7 +150,7 @@ export default function Home() {
         </section>
 
         <section id="why-choose-us" className="py-20 md:py-32 bg-white/50">
-            <div className="container mx-auto px-4 space-y-24">
+            <div className="container mx-auto px-4 space-y-16 md:space-y-24">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                     {stats.map((stat, index) => (
                         <div key={index} className="flex flex-col items-center">
@@ -199,15 +200,15 @@ export default function Home() {
             <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-16">Our integrated technology provides peace of mind and keeps you informed every step of the way.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               {techFeatures.map((feature, index) => (
-                <div key={feature.title} className={`flex flex-col items-center text-center ${index % 2 !== 0 ? 'md:flex-col-reverse' : ''}`}>
-                   <div className="mb-6 md:mb-0 md:p-8">
+                <div key={feature.title} className="flex flex-col items-center text-center">
+                   <div className={`mb-6 md:mb-0 md:p-8 ${index % 2 !== 0 ? 'md:order-last' : ''}`}>
                      <div className="p-3 bg-accent/20 rounded-full inline-block mb-4">
                        {feature.icon}
                      </div>
                      <h3 className="font-headline text-3xl font-semibold mb-2">{feature.title}</h3>
                      <p className="text-foreground/80 max-w-sm mx-auto">{feature.description}</p>
                    </div>
-                  <div className="w-full max-w-md aspect-video relative group perspective-1000">
+                  <div className="w-full max-w-md aspect-[4/3] relative group perspective-1000">
                      <div className="relative w-full h-full transform-style-3d group-hover:rotate-y-6 transition-transform duration-500">
                         <Image src={feature.imageSrc} alt={feature.title} data-ai-hint={feature.imageHint} fill className="object-cover rounded-xl shadow-2xl border-4 border-white"/>
                       </div>
@@ -269,6 +270,7 @@ export default function Home() {
       </main>
       <Footer />
       <StickyEmergencyButton />
+      <AccessibilityMenu />
     </div>
   );
 }
