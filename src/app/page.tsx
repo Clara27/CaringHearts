@@ -261,7 +261,7 @@ export default function Home() {
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-body text-lg">Sarah Jenkins</CardTitle>
-                    </Header>
+                    </CardHeader>
                     <CardContent>
                         <p className="text-foreground/80">"Exceptional service from start to finish. They made a difficult time so much easier for our family."</p>
                     </CardContent>
