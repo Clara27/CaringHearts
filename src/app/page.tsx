@@ -109,15 +109,15 @@ const careTeam = [
     name: 'Emily Rodriguez, HHA',
     specialization: 'Companion & Personal Care',
     experience: '10 Years',
-    image: 'https://images.pexels.com/photos/5648403/pexels-photo-5648403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    hint: 'latina health aide'
+    image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    hint: 'senior male nurse'
   },
   {
     name: 'David Smith, LPN',
     specialization: 'Medication Management',
     experience: '15 Years',
-    image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    hint: 'senior male nurse'
+    image: 'https://images.pexels.com/photos/5648403/pexels-photo-5648403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    hint: 'latina health aide'
   }
 ];
 
