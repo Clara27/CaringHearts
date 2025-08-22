@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { Header } from "@/components/header";
 import { ConsultationForm } from "@/components/consultation-form";
@@ -10,6 +11,7 @@ import { Pricing } from "@/components/pricing";
 import { Footer } from "@/components/footer";
 import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
+import { BackToTopButton } from "@/components/back-to-top-button";
 
 const services = [
   {
@@ -117,7 +119,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="flex justify-center lg:justify-end animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
+              <div className="flex justify-center lg:justify-end">
                 <ConsultationForm />
               </div>
             </div>
@@ -271,6 +273,9 @@ export default function Home() {
       <Footer />
       <StickyEmergencyButton />
       <AccessibilityMenu />
+      <BackToTopButton />
     </div>
   );
 }
+
+    

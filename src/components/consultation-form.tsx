@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,7 +56,7 @@ export function ConsultationForm() {
   }
 
   return (
-    <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm border-2 border-border/60 shadow-2xl">
+    <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm border-2 border-border/60 shadow-2xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
       <CardHeader className="text-center">
         <CardTitle className="font-headline text-3xl text-primary">Book a Free Consultation</CardTitle>
         <CardDescription>Fill out the form below and we'll contact you to schedule your consultation.</CardDescription>
@@ -125,3 +126,5 @@ export function ConsultationForm() {
     </Card>
   );
 }
+
+    
