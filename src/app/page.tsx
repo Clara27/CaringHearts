@@ -116,7 +116,7 @@ const careTeam = [
     name: 'David Smith, LPN',
     specialization: 'Medication Management',
     experience: '15 Years',
-    image: 'https://images.pexels.com/photos/5407228/pexels-photo-5407228.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    image: 'https://images.pexels.com/photos/5327921/pexels-photo-5327921.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
     hint: 'senior male nurse'
   }
 ];
