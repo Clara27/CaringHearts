@@ -1,7 +1,33 @@
 import Image from "next/image";
 import { Header } from "@/components/header";
 import { ConsultationForm } from "@/components/consultation-form";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { HeartHandshake, Stethoscope, Users, Clock } from "lucide-react";
+
+const services = [
+  {
+    icon: <HeartHandshake className="w-12 h-12 text-primary" />,
+    title: "In-Home Care",
+    description: "Personalized assistance with daily activities to help you live comfortably and independently at home.",
+  },
+  {
+    icon: <Stethoscope className="w-12 h-12 text-primary" />,
+    title: "Medical Assistance",
+    description: "Professional medication management, wound care, and health monitoring by certified nursing staff.",
+  },
+  {
+    icon: <Users className="w-12 h-12 text-primary" />,
+    title: "Companionship",
+    description: "Friendly and engaging companionship to combat loneliness and support mental well-being.",
+  },
+  {
+    icon: <Clock className="w-12 h-12 text-primary" />,
+    title: "24/7 Support",
+    description: "Around-the-clock availability to ensure your safety and provide immediate assistance whenever needed.",
+  },
+];
+
 
 export default function Home() {
   return (
@@ -41,7 +67,25 @@ export default function Home() {
         <section id="services" className="py-20 md:py-32">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Our Services</h2>
-            <p className="max-w-3xl mx-auto text-lg text-foreground/80">We offer a wide range of services to ensure your loved ones are safe, happy, and healthy in the comfort of their own home.</p>
+            <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-12">Personalized Care Plans for Every Need</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {services.map((service) => (
+                <Card key={service.title} className="text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 flex flex-col">
+                  <CardHeader className="items-center">
+                    <div className="p-4 bg-accent/20 rounded-full mb-4">
+                      {service.icon}
+                    </div>
+                    <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-foreground/80">{service.description}</p>
+                  </CardContent>
+                  <div className="p-6 pt-0">
+                    <Button variant="outline">Learn More</Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
 
