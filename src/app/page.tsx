@@ -7,6 +7,8 @@ import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPul
 import { AnimatedCounter } from "@/components/animated-counter";
 import { CareAssessmentTool } from "@/components/care-assessment-tool";
 import { Pricing } from "@/components/pricing";
+import { Footer } from "@/components/footer";
+import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
 
 const services = [
   {
@@ -264,14 +266,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <section id="contact" className="py-20 md:py-32 bg-card">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Get In Touch</h2>
-             <p className="max-w-3xl mx-auto text-lg text-foreground/80">Ready to learn more? Contact us today to discuss your needs.</p>
-          </div>
-        </section>
       </main>
+      <Footer />
+      <StickyEmergencyButton />
     </div>
   );
 }
