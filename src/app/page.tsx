@@ -64,28 +64,28 @@ const techFeatures = [
     icon: <LayoutDashboard className="w-12 h-12 text-primary" />,
     title: "Family Portal",
     description: "Access care notes, schedules, and communicate directly with caregivers through our secure online portal.",
-    imageSrc: "https://placehold.co/400x300.png",
+    imageSrc: "https://images.pexels.com/photos/7671167/pexels-photo-7671167.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     imageHint: "dashboard analytics"
   },
   {
     icon: <Tablet className="w-12 h-12 text-primary" />,
     title: "Medication Tracking",
     description: "Our app provides timely reminders and logs every dose, ensuring medication is managed accurately.",
-    imageSrc: "https://placehold.co/400x300.png",
+    imageSrc: "https://images.pexels.com/photos/6803623/pexels-photo-6803623.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     imageHint: "mobile app screen"
   },
   {
     icon: <Siren className="w-12 h-12 text-primary" />,
     title: "Emergency Response",
     description: "24/7 monitoring and an immediate response system to handle any emergencies with speed and care.",
-    imageSrc: "https://placehold.co/400x300.png",
+    imageSrc: "https://images.pexels.com/photos/139387/pexels-photo-139387.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     imageHint: "emergency alert"
   },
   {
     icon: <Activity className="w-12 h-12 text-primary" />,
     title: "Real-Time Updates",
     description: "Receive real-time notifications about your loved one's activities, health status, and caregiver visits.",
-    imageSrc: "https://placehold.co/400x300.png",
+    imageSrc: "https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
     imageHint: "notification feed"
   }
 ];
@@ -116,7 +116,7 @@ const careTeam = [
     name: 'David Smith, LPN',
     specialization: 'Medication Management',
     experience: '15 Years',
-    image: 'https://images.pexels.com/photos/5327921/pexels-photo-5327921.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
     hint: 'senior male nurse'
   }
 ];
