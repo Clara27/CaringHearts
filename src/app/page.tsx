@@ -3,7 +3,7 @@ import { Header } from "@/components/header";
 import { ConsultationForm } from "@/components/consultation-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award } from "lucide-react";
+import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award, LayoutDashboard, Tablet, Siren, Activity } from "lucide-react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { CareAssessmentTool } from "@/components/care-assessment-tool";
 
@@ -51,6 +51,37 @@ const certificationLogos = [
     { src: "https://placehold.co/150x60.png", alt: "Certification 2", hint: "healthcare award" },
     { src: "https://placehold.co/150x60.png", alt: "Insurance Partner 1", hint: "insurance company" },
     { src: "https://placehold.co/150x60.png", alt: "Insurance Partner 2", hint: "health insurance" },
+];
+
+const techFeatures = [
+  {
+    icon: <LayoutDashboard className="w-12 h-12 text-primary" />,
+    title: "Family Portal",
+    description: "Access care notes, schedules, and communicate directly with caregivers through our secure online portal.",
+    imageSrc: "https://placehold.co/400x300.png",
+    imageHint: "dashboard analytics"
+  },
+  {
+    icon: <Tablet className="w-12 h-12 text-primary" />,
+    title: "Medication Tracking",
+    description: "Our app provides timely reminders and logs every dose, ensuring medication is managed accurately.",
+    imageSrc: "https://placehold.co/400x300.png",
+    imageHint: "mobile app screen"
+  },
+  {
+    icon: <Siren className="w-12 h-12 text-primary" />,
+    title: "Emergency Response",
+    description: "24/7 monitoring and an immediate response system to handle any emergencies with speed and care.",
+    imageSrc: "https://placehold.co/400x300.png",
+    imageHint: "emergency alert"
+  },
+  {
+    icon: <Activity className="w-12 h-12 text-primary" />,
+    title: "Real-Time Updates",
+    description: "Receive real-time notifications about your loved one's activities, health status, and caregiver visits.",
+    imageSrc: "https://placehold.co/400x300.png",
+    imageHint: "notification feed"
+  }
 ];
 
 
@@ -156,6 +187,31 @@ export default function Home() {
               <p className="max-w-3xl mx-auto text-lg text-foreground/80">Answer a few simple questions to get a personalized care recommendation.</p>
             </div>
             <CareAssessmentTool />
+          </div>
+        </section>
+
+        <section id="technology" className="py-20 md:py-32 bg-white/50">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Stay Connected to Your Loved One's Care</h2>
+            <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-16">Our integrated technology provides peace of mind and keeps you informed every step of the way.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+              {techFeatures.map((feature, index) => (
+                <div key={feature.title} className={`flex flex-col items-center text-center ${index % 2 !== 0 ? 'md:flex-col-reverse' : ''}`}>
+                   <div className="mb-6 md:mb-0 md:p-8">
+                     <div className="p-3 bg-accent/20 rounded-full inline-block mb-4">
+                       {feature.icon}
+                     </div>
+                     <h3 className="font-headline text-3xl font-semibold mb-2">{feature.title}</h3>
+                     <p className="text-foreground/80 max-w-sm mx-auto">{feature.description}</p>
+                   </div>
+                  <div className="w-full max-w-md aspect-video relative group perspective-1000">
+                     <div className="relative w-full h-full transform-style-3d group-hover:rotate-y-6 transition-transform duration-500">
+                        <Image src={feature.imageSrc} alt={feature.title} data-ai-hint={feature.imageHint} fill className="object-cover rounded-xl shadow-2xl border-4 border-white"/>
+                      </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
