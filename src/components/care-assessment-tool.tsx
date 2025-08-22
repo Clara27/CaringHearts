@@ -30,6 +30,7 @@ const steps = [
   { id: 'activities', title: 'Daily Activities', fields: ['dailyActivities'] },
   { id: 'companionship', title: 'Companionship', fields: ['companionship'] },
   { id: 'summary', title: 'Your Summary' },
+  { id: 'complete', title: 'Assessment Complete' },
 ];
 
 const medicalNeedOptions = [
@@ -93,16 +94,20 @@ export function CareAssessmentTool() {
     setCurrentStep(step => step + 1); // Move to a final "Thank You" screen
   };
 
-  const progress = ((currentStep + 1) / (steps.length + 1)) * 100;
+  const progress = ((currentStep) / (steps.length -2)) * 100;
 
   return (
     <Card className="w-full max-w-3xl mx-auto shadow-2xl">
       <CardHeader>
         <CardTitle className="text-center text-3xl font-headline">{steps[currentStep].title}</CardTitle>
-        <Progress value={progress} className="w-full mt-4" />
-        <CardDescription className="text-center pt-2">
-          Step {currentStep + 1} of {steps.length}
-        </CardDescription>
+        {currentStep < steps.length -1 && (
+          <>
+            <Progress value={progress} className="w-full mt-4" />
+            <CardDescription className="text-center pt-2">
+              Step {currentStep + 1} of {steps.length - 1}
+            </CardDescription>
+          </>
+        )}
       </CardHeader>
 
       <Form {...form}>
@@ -289,7 +294,7 @@ export function CareAssessmentTool() {
                 <Button
                   type="button"
                   onClick={prev}
-                  disabled={currentStep === 0 || currentStep === steps.length}
+                  disabled={currentStep === 0 || currentStep === steps.length - 1}
                   variant="outline"
                 >
                   <ChevronsLeft /> Back
@@ -297,11 +302,11 @@ export function CareAssessmentTool() {
               </div>
 
               <div>
-                {currentStep < steps.length - 1 ? (
+                {currentStep < steps.length - 2 ? (
                   <Button type="button" onClick={next}>
                     Next <ChevronsRight />
                   </Button>
-                ) : currentStep === steps.length - 1 ? (
+                ) : currentStep === steps.length - 2 ? (
                   <Button type="submit" disabled={isSubmitting} size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                     {isSubmitting && <Loader2 className="animate-spin" />}
                     {isSubmitting ? 'Generating...' : 'Get Your Custom Care Plan'}
