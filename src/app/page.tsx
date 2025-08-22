@@ -99,7 +99,7 @@ export default function Home() {
         <section className="relative w-full h-dvh min-h-[700px] flex items-center justify-center">
           <div className="absolute inset-0 z-0 overflow-hidden">
             <video
-                src="https://videos.pexels.com/video-files/7794357/7794357-hd_1920_1080_25fps.mp4"
+                src="https://videos.pexels.com/video-files/5452203/5452203-hd_1920_1080_25fps.mp4"
                 className="w-full h-full object-cover"
                 autoPlay
                 loop
