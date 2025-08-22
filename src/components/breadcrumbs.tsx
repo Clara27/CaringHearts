@@ -150,11 +150,9 @@ export function Breadcrumbs({
     }
 
     return (
-      <Link href={item.href} legacyBehavior>
-        <a className={linkClasses} key={index}>
-          {index === 0 && <Home className="h-4 w-4" />}
-          <span>{item.label}</span>
-        </a>
+      <Link href={item.href} className={linkClasses} key={index}>
+        {index === 0 && <Home className="h-4 w-4" />}
+        <span>{item.label}</span>
       </Link>
     );
   };
