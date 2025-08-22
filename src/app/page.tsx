@@ -3,7 +3,8 @@ import { Header } from "@/components/header";
 import { ConsultationForm } from "@/components/consultation-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HeartHandshake, Stethoscope, Users, Clock } from "lucide-react";
+import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award } from "lucide-react";
+import { AnimatedCounter } from "@/components/animated-counter";
 
 const services = [
   {
@@ -26,6 +27,29 @@ const services = [
     title: "24/7 Support",
     description: "Around-the-clock availability to ensure your safety and provide immediate assistance whenever needed.",
   },
+];
+
+const stats = [
+    { value: 15, label: "Years Experience" },
+    { value: 2500, label: "Happy Families" },
+    { value: 24, label: "24/7 Availability", isTime: true },
+    { value: 100, label: "Licensed Caregivers", suffix: "%" },
+];
+
+const whyChooseUsItems = [
+    { icon: <Medal className="w-10 h-10 text-primary" />, title: "Experienced Staff", description: "Our caregivers have years of experience and training." },
+    { icon: <UserCheck className="w-10 h-10 text-primary" />, title: "Personalized Plans", description: "Care plans are tailored to individual needs." },
+    { icon: <HeartPulse className="w-10 h-10 text-primary" />, title: "Compassionate Care", description: "We treat every client with dignity and respect." },
+    { icon: <ShieldCheck className="w-10 h-10 text-primary" />, title: "Safety & Trust", description: "Fully vetted, insured, and bonded caregivers." },
+    { icon: <CheckCircle className="w-10 h-10 text-primary" />, title: "Quality Assurance", description: "Regular check-ins to ensure service quality." },
+    { icon: <Award className="w-10 h-10 text-primary" />, title: "Licensed & Certified", description: "We meet and exceed all state requirements." },
+];
+
+const certificationLogos = [
+    { src: "https://placehold.co/150x60.png", alt: "Certification 1", hint: "certification logo" },
+    { src: "https://placehold.co/150x60.png", alt: "Certification 2", hint: "healthcare award" },
+    { src: "https://placehold.co/150x60.png", alt: "Insurance Partner 1", hint: "insurance company" },
+    { src: "https://placehold.co/150x60.png", alt: "Insurance Partner 2", hint: "health insurance" },
 ];
 
 
@@ -89,7 +113,42 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="py-20 md:py-32 bg-white/50">
+        <section id="why-choose-us" className="py-20 md:py-32 bg-white/50">
+            <div className="container mx-auto px-4 space-y-24">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    {stats.map((stat, index) => (
+                        <div key={index} className="flex flex-col items-center">
+                            <h3 className="font-headline text-5xl md:text-6xl font-bold text-primary">
+                                <AnimatedCounter target={stat.value} />
+                                {stat.isTime ? "/7" : "+"}
+                            </h3>
+                            <p className="text-lg text-foreground/80 mt-2">{stat.label}</p>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="text-center">
+                    <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-12">Why Choose Us</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {whyChooseUsItems.map((item, index) => (
+                            <Card key={index} className="text-center p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                                <div className="flex justify-center mb-4">{item.icon}</div>
+                                <h3 className="font-headline text-2xl font-semibold mb-2">{item.title}</h3>
+                                <p className="text-foreground/80">{item.description}</p>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
+                    {certificationLogos.map((logo, index) => (
+                        <Image key={index} src={logo.src} alt={logo.alt} data-ai-hint={logo.hint} width={150} height={60} className="object-contain" />
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section id="about" className="py-20 md:py-32 bg-card">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">About Us</h2>
              <p className="max-w-3xl mx-auto text-lg text-foreground/80">Caring Hearts was founded with a simple mission: to provide the highest quality of care with the utmost compassion.</p>
@@ -128,7 +187,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="py-20 md:py-32 bg-white/50">
+        <section id="contact" className="py-20 md:py-32 bg-card">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Get In Touch</h2>
              <p className="max-w-3xl mx-auto text-lg text-foreground/80">Ready to learn more? Contact us today to discuss your needs.</p>
