@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award, LayoutDashboard, Tablet, Siren, Activity } from "lucide-react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { CareAssessmentTool } from "@/components/care-assessment-tool";
+import { Pricing } from "@/components/pricing";
 
 const services = [
   {
@@ -212,6 +213,16 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="py-20 md:py-32">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Transparent Pricing</h2>
+              <p className="max-w-3xl mx-auto text-lg text-foreground/80">Affordable, flexible plans. No hidden fees. Ever.</p>
+            </div>
+            <Pricing />
           </div>
         </section>
 
