@@ -96,28 +96,28 @@ const careTeam = [
     specialization: 'Geriatric & Post-Surgical Care',
     experience: '12 Years',
     image: 'https://placehold.co/400x400.png',
-    hint: 'friendly nurse portrait'
+    hint: 'female nurse portrait'
   },
   {
     name: 'Michael Chen, CNA',
     specialization: 'Dementia & Alzheimer\'s Care',
     experience: '8 Years',
     image: 'https://placehold.co/400x400.png',
-    hint: 'male caregiver portrait'
+    hint: 'male caregiver asian'
   },
   {
     name: 'Emily Rodriguez, HHA',
     specialization: 'Companion & Personal Care',
     experience: '10 Years',
     image: 'https://placehold.co/400x400.png',
-    hint: 'health aide smiling'
+    hint: 'latina health aide'
   },
   {
     name: 'David Smith, LPN',
     specialization: 'Medication Management',
     experience: '15 Years',
     image: 'https://placehold.co/400x400.png',
-    hint: 'senior nurse professional'
+    hint: 'senior male nurse'
   }
 ];
 
