@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator';
 const quickLinks = [
   { href: '#services', label: 'Services' },
   { href: '#why-choose-us', label: 'Why Choose Us' },
+  { href: '#team', label: 'Our Team' },
   { href: '#assessment', label: 'Care Assessment' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#about', label: 'About Us' },

@@ -4,7 +4,7 @@ import { Header } from "@/components/header";
 import { ConsultationForm } from "@/components/consultation-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award, LayoutDashboard, Tablet, Siren, Activity } from "lucide-react";
+import { HeartHandshake, Stethoscope, Users, Clock, Medal, ShieldCheck, HeartPulse, UserCheck, CheckCircle, Award, LayoutDashboard, Tablet, Siren, Activity, Briefcase } from "lucide-react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { CareAssessmentTool } from "@/components/care-assessment-tool";
 import { Pricing } from "@/components/pricing";
@@ -87,6 +87,37 @@ const techFeatures = [
     description: "Receive real-time notifications about your loved one's activities, health status, and caregiver visits.",
     imageSrc: "https://placehold.co/400x300.png",
     imageHint: "notification feed"
+  }
+];
+
+const careTeam = [
+  {
+    name: 'Jessica Miller, RN',
+    specialization: 'Geriatric & Post-Surgical Care',
+    experience: '12 Years',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'friendly nurse portrait'
+  },
+  {
+    name: 'Michael Chen, CNA',
+    specialization: 'Dementia & Alzheimer\'s Care',
+    experience: '8 Years',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'male caregiver portrait'
+  },
+  {
+    name: 'Emily Rodriguez, HHA',
+    specialization: 'Companion & Personal Care',
+    experience: '10 Years',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'health aide smiling'
+  },
+  {
+    name: 'David Smith, LPN',
+    specialization: 'Medication Management',
+    experience: '15 Years',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'senior nurse professional'
   }
 ];
 
@@ -186,7 +217,31 @@ export default function Home() {
             </div>
         </section>
 
-        <section id="assessment" className="py-20 md:py-32">
+        <section id="team" className="py-20 md:py-32">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Experienced, Compassionate Professionals</h2>
+            <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-12">
+              Our team is our greatest asset. We adhere to the highest hiring standards, including comprehensive background checks, credential verification, and in-depth interviews to ensure every caregiver is not only highly skilled but also genuinely compassionate.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {careTeam.map((member) => (
+                <Card key={member.name} className="overflow-hidden group relative">
+                  <Image src={member.image} alt={`Portrait of ${member.name}`} data-ai-hint={member.hint} width={400} height={400} className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center p-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h3 className="font-headline text-2xl font-bold text-center">{member.name}</h3>
+                    <p className="text-center text-primary-foreground/80 mt-2">{member.specialization}</p>
+                    <div className="flex items-center gap-2 mt-4 text-sm bg-accent/20 text-white px-3 py-1 rounded-full">
+                      <Briefcase className="w-4 h-4" />
+                      <span>{member.experience} Experience</span>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="assessment" className="py-20 md:py-32 bg-white/50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Find the Right Care</h2>
@@ -196,7 +251,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="technology" className="py-20 md:py-32 bg-white/50">
+        <section id="technology" className="py-20 md:py-32">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Stay Connected to Your Loved One's Care</h2>
             <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-16">Our integrated technology provides peace of mind and keeps you informed every step of the way.</p>
@@ -221,7 +276,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pricing" className="py-20 md:py-32">
+        <section id="pricing" className="py-20 md:py-32 bg-white/50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">Transparent Pricing</h2>

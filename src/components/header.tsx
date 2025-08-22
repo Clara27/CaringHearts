@@ -9,6 +9,7 @@ import { AccessibilityMenu } from './accessibility-menu';
 
 const navLinks = [
   { href: '#services', label: 'Services' },
+  { href: '#team', label: 'Team' },
   { href: '#about', label: 'About' },
   { href: '#testimonials', label: 'Testimonials' },
   { href: '#contact', label: 'Contact' },
