@@ -13,6 +13,7 @@ import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
 import { BackToTopButton } from "@/components/back-to-top-button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Chat } from "@/components/chat";
 
 const services = [
   {
@@ -107,17 +108,17 @@ const careTeam = [
     hint: 'male caregiver asian'
   },
   {
-    name: 'David Smith, LPN',
-    specialization: 'Medication Management',
-    experience: '15 Years',
-    image: 'https://images.pexels.com/photos/5648403/pexels-photo-5648403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    hint: 'latina health aide'
-  },
-  {
     name: 'Emily Rodriguez, HHA',
     specialization: 'Companion & Personal Care',
     experience: '10 Years',
     image: 'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    hint: 'latina health aide'
+  },
+  {
+    name: 'David Smith, LPN',
+    specialization: 'Medication Management',
+    experience: '15 Years',
+    image: 'https://images.pexels.com/photos/5648403/pexels-photo-5648403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
     hint: 'senior male nurse'
   }
 ];
@@ -331,6 +332,7 @@ export default function Home() {
       <StickyEmergencyButton />
       <AccessibilityMenu />
       <BackToTopButton />
+      <Chat />
     </div>
   );
 }
