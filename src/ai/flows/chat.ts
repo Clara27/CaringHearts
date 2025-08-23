@@ -6,11 +6,10 @@
 import {ai} from '@/ai/genkit';
 import {generate} from 'genkit';
 import type {Message, Role, ChatInput, ChatOutput} from '@/lib/types';
-import {ChatInputSchema, ChatOutputSchema} from '@/lib/types';
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
   const history = input.history.map((message) => ({
-    role: message.role as 'user' | 'model',
+    role: message.role,
     content: [{text: message.content}],
   }));
 
