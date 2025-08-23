@@ -54,7 +54,7 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
       },
     });
     
-    const text = output?.message.content[0]?.text;
+    const text = output?.text;
 
     return {
       role: 'model',
