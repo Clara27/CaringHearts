@@ -58,7 +58,8 @@ export function Chat() {
   const onSubmit = async (data: ChatValues) => {
     setIsPending(true);
     const userMessage: Message = { role: 'user', content: data.message };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     form.reset();
 
     try {
