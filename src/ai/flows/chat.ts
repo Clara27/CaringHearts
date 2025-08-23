@@ -38,42 +38,24 @@ Key Features:
 
 Do not answer questions that are not related to Caring Hearts or in-home care services.`;
 
-export async function chat(input: ChatInput): Promise<ChatOutput> {
-  const {history, message} = input;
-
-  const formattedHistory =
-    history?.map((msg) => ({
-      role: msg.role,
-      content: [{text: msg.content}],
-    })) || [];
-
+export async function chat(message: string): Promise<string> {
   try {
     const {output} = await ai.generate({
       model: 'googleai/gemini-1.5-flash',
-      system: SystemPrompt,
-      prompt: message,
-      history: formattedHistory,
+      prompt: `System Prompt: ${SystemPrompt}\n\nUser message: ${message}`,
     });
 
     const text = output?.text;
 
     if (!text) {
-      return {
-        role: 'model' as Role,
-        content:
-          'The API returned an empty response. This might be due to content filtering or a temporary issue. Please try rephrasing your question.',
-      };
+      return 'The API returned an empty response. This might be due to content filtering or a temporary issue. Please try rephrasing your question.';
     }
 
-    return {
-      role: 'model' as Role,
-      content: text,
-    };
+    return text;
   } catch (error: any) {
-     console.error('Gemini API Error:', error);
-    return {
-      role: 'model' as Role,
-      content: `Sorry, an error occurred: ${error.message || 'Unknown error'}. Please check the server logs for details.`,
-    };
+    console.error('Gemini API Error:', error);
+    return `Sorry, an error occurred: ${
+      error.message || 'Unknown error'
+    }. Please check the server logs for details.`;
   }
 }

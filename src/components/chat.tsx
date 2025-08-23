@@ -63,11 +63,12 @@ export function Chat() {
     form.reset();
 
     try {
-      const response = await chat({
-        history: messages,
-        message: data.message,
-      });
-      setMessages((prev) => [...prev, response]);
+      const responseContent = await chat(data.message);
+      const modelMessage: Message = {
+        role: 'model',
+        content: responseContent,
+      };
+      setMessages((prev) => [...prev, modelMessage]);
     } catch (error) {
       console.error('Error fetching chat response:', error);
       const errorMessage: Message = {
