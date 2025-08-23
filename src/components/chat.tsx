@@ -69,11 +69,11 @@ export function Chat() {
         content: responseContent,
       };
       setMessages((prev) => [...prev, modelMessage]);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching chat response:', error);
       const errorMessage: Message = {
         role: 'model',
-        content: 'Sorry, something went wrong. Please try again later.',
+        content: `Sorry, an error occurred: ${error.message || 'Unknown error'}. Please check the server logs for details.`,
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
