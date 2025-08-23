@@ -3,7 +3,6 @@
  * @fileoverview A chatbot flow that uses generative AI to respond to user messages.
  */
 import {ai} from '@/ai/genkit';
-import type {ChatInput, ChatOutput, Role} from '@/lib/types';
 
 const SystemPrompt = `You are a helpful and friendly assistant for Caring Hearts, an in-home care service provider.
 
