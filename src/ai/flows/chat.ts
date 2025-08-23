@@ -136,7 +136,7 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
 export async function chatMinimal(input: ChatInput): Promise<ChatOutput> {
   try {
     const {output} = await ai.generate({
-      model: 'googleai/gemini-2.0-flash',
+      model: 'googleai/gemini-1.5-pro',
       system: SystemPrompt,
       prompt: input.message,
       // Remove history temporarily for debugging
