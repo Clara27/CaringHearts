@@ -49,14 +49,13 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
     })) || [];
 
     const {output} = await ai.generate({
-      model: 'googleai/gemini-1.5-pro', // Use stable model instead
+      model: 'googleai/gemini-1.5-pro',
       system: SystemPrompt,
       prompt: message,
       history: formattedHistory,
       config: {
         temperature: 0.7,
         maxOutputTokens: 1024,
-        // Simplified safety settings - remove if causing issues
         safetySettings: [
           {
             category: 'HARM_CATEGORY_HATE_SPEECH',
