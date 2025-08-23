@@ -79,10 +79,17 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
     });
 
     const text = output?.text;
+    
+    if (!text) {
+      return {
+        role: 'model' as Role,
+        content: 'The API returned an empty response. This might be due to content filtering or a temporary issue. Please try rephrasing your question.',
+      };
+    }
 
     return {
       role: 'model' as Role,
-      content: text || 'Sorry, I am not able to answer that.',
+      content: text,
     };
   } catch (error: any) {
     console.error('Genkit AI Error:', error);
