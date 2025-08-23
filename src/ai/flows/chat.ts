@@ -4,7 +4,6 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {generate} from 'genkit';
 import type {Message, Role, ChatInput, ChatOutput} from '@/lib/types';
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
@@ -13,8 +12,8 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
     content: [{text: message.content}],
   }));
 
-  const {output} = await generate({
-    model: ai.model('googleai/gemini-2.0-flash'),
+  const {output} = await ai.generate({
+    model: 'googleai/gemini-2.0-flash',
     prompt: input.message,
     history: history,
   });
