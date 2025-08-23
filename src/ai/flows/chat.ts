@@ -50,6 +50,24 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
       config: {
         temperature: 0.7,
         maxOutputTokens: 1024,
+        safetySettings: [
+            {
+              category: 'HARM_CATEGORY_HATE_SPEECH',
+              threshold: 'BLOCK_ONLY_HIGH',
+            },
+            {
+              category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+              threshold: 'BLOCK_ONLY_HIGH',
+            },
+            {
+              category: 'HARM_CATEGORY_HARASSMENT',
+              threshold: 'BLOCK_ONLY_HIGH',
+            },
+            {
+              category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+              threshold: 'BLOCK_MEDIUM_AND_ABOVE',
+            },
+        ]
       },
     });
     
@@ -77,7 +95,7 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
       };
     }
 
-    if (error?.message?.includes('PERMISSION_DENIED')) {
+    if (error?.message?.includes('Permission denied')) {
       return {
         role: 'model' as Role,
         content:
