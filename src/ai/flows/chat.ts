@@ -3,8 +3,7 @@
  * @fileoverview A chatbot flow that uses generative AI to respond to user messages.
  */
 import {ai} from '@/ai/genkit';
-import type {ChatInput, ChatOutput} from '@/lib/types';
-import {z} from 'zod';
+import type {ChatInput, ChatOutput, Role} from '@/lib/types';
 
 const SystemPrompt = `You are a helpful and friendly assistant for Caring Hearts, an in-home care service provider.
 
@@ -60,11 +59,44 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
       role: 'model',
       content: text || 'Sorry, I am not able to answer that.',
     };
-  } catch (error) {
+  } catch (error: any) {
     console.error('Gemini API Error:', error);
+
+    // Log more details about the error
+    if (error instanceof Error) {
+      console.error('Error message:', error.message);
+      console.error('Error stack:', error.stack);
+    }
+
+    // Check for specific error types
+    if (error?.message?.includes('API_KEY_INVALID')) {
+      return {
+        role: 'model' as Role,
+        content:
+          'Invalid API key. Please check your GEMINI_API_KEY environment variable.',
+      };
+    }
+
+    if (error?.message?.includes('PERMISSION_DENIED')) {
+      return {
+        role: 'model' as Role,
+        content:
+          'Permission denied. Please verify your API key has the correct permissions.',
+      };
+    }
+
+    if (error?.message?.includes('QUOTA_EXCEEDED')) {
+      return {
+        role: 'model' as Role,
+        content: 'API quota exceeded. Please check your usage limits.',
+      };
+    }
+
     return {
-      role: 'model',
-      content: 'Sorry, I encountered an error. Please try again.',
+      role: 'model' as Role,
+      content: `Error: ${
+        error?.message || 'Unknown error occurred'
+      }. Please try again.`,
     };
   }
 }
