@@ -17,7 +17,7 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
   const {output} = await generate({
     model: ai.model('googleai/gemini-2.0-flash'),
     prompt: input.message,
-    history,
+    history: history,
   });
 
   return {
