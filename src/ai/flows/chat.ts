@@ -2,19 +2,11 @@
 /**
  * @fileoverview A chatbot flow that uses generative AI to respond to user messages.
  */
-
 import {ai} from '@/ai/genkit';
-import type {Message, Role, ChatInput, ChatOutput} from '@/lib/types';
+import type {ChatInput, ChatOutput} from '@/lib/types';
+import {z} from 'zod';
 
-export async function chat(input: ChatInput): Promise<ChatOutput> {
-  const history = input.history.map((message) => ({
-    role: message.role,
-    content: [{text: message.content}],
-  }));
-
-  const {output} = await ai.generate({
-    model: 'googleai/gemini-2.0-flash',
-    system: `You are a helpful and friendly assistant for Caring Hearts, an in-home care service provider.
+const SystemPrompt = `You are a helpful and friendly assistant for Caring Hearts, an in-home care service provider.
 
 Your purpose is to answer user questions about the company, its services, pricing, and other related topics.
 
@@ -45,13 +37,34 @@ Key Features:
 - Medication tracking app.
 - 24/7 emergency response system.
 
-Do not answer questions that are not related to Caring Hearts or in-home care services.`,
-    prompt: input.message,
-    history: history,
-  });
+Do not answer questions that are not related to Caring Hearts or in-home care services.`;
 
-  return {
-    role: 'model' as Role,
-    content: output?.text ?? 'Sorry, I am not able to answer that.',
-  };
+export async function chat(input: ChatInput): Promise<ChatOutput> {
+  try {
+    const {history, message} = input;
+
+    const {output} = await ai.generate({
+      model: 'googleai/gemini-2.0-flash',
+      system: SystemPrompt,
+      prompt: message,
+      history: history,
+      config: {
+        temperature: 0.7,
+        maxOutputTokens: 1024,
+      },
+    });
+    
+    const text = output?.message.content[0]?.text;
+
+    return {
+      role: 'model',
+      content: text || 'Sorry, I am not able to answer that.',
+    };
+  } catch (error) {
+    console.error('Gemini API Error:', error);
+    return {
+      role: 'model',
+      content: 'Sorry, I encountered an error. Please try again.',
+    };
+  }
 }
