@@ -43,29 +43,37 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
 
   const formattedHistory =
     history?.map((msg) => ({
-      role: msg.role === 'model' ? 'model' : ('user' as 'user' | 'model'),
+      role: msg.role,
       content: [{text: msg.content}],
     })) || [];
 
-  const {output} = await ai.generate({
-    model: 'googleai/gemini-1.5-flash',
-    system: SystemPrompt,
-    prompt: message,
-    history: formattedHistory,
-  });
+  try {
+    const {output} = await ai.generate({
+      model: 'googleai/gemini-1.5-flash',
+      system: SystemPrompt,
+      prompt: message,
+      history: formattedHistory,
+    });
 
-  const text = output?.text;
+    const text = output?.text;
 
-  if (!text) {
+    if (!text) {
+      return {
+        role: 'model' as Role,
+        content:
+          'The API returned an empty response. This might be due to content filtering or a temporary issue. Please try rephrasing your question.',
+      };
+    }
+
     return {
       role: 'model' as Role,
-      content:
-        'The API returned an empty response. This might be due to content filtering or a temporary issue. Please try rephrasing your question.',
+      content: text,
+    };
+  } catch (error: any) {
+     console.error('Gemini API Error:', error);
+    return {
+      role: 'model' as Role,
+      content: `Sorry, an error occurred: ${error.message || 'Unknown error'}. Please check the server logs for details.`,
     };
   }
-
-  return {
-    role: 'model' as Role,
-    content: text,
-  };
 }
