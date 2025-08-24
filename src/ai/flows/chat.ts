@@ -6,33 +6,20 @@
 import {ai} from '@/ai/genkit';
 
 export async function chat(message: string): Promise<string> {
-  let output;
+  const result = await ai.generate({
+      model: 'googleai/gemini-1.5-flash-latest',
+      prompt: message,
+  });
   
-  try {
-      // Attempt the generation
-      const result = await ai.generate({
-          model: 'googleai/gemini-1.5-flash-latest',
-          prompt: message,
-      });
-      output = result.output;
-      
-  } catch (error: any) {
-      // 🚨 CRITICAL: Log the full error here. This is what you need.
-      console.error('API Call Failed with Error:', error);
-      
-      // Return a detailed error message to the user
-      return `FATAL ERROR: The API call failed. Check your environment, API key, and firewall. Details: ${error.message || String(error)}`;
-  }
+  // In Genkit v1.x, the text is directly on the result object.
+  // This is the correct way to access it.
+  const text = result.text;
 
-  // After the try block, proceed with the logic
-  const text = output?.text;
-  
   if (!text) {
-      // This is where you landed before. Now, check if the output object itself has any info
-      console.warn('API returned non-null output, but text is missing. Full output:', JSON.stringify(output, null, 2));
-      
-      // This likely means a SAFETY block that wasn't caught by the previous logic
-      return 'The model returned an output, but the generated text was null/undefined (likely blocked by safety filters or a timeout).';
+      // If the text is still null, we have a genuine issue with the API response
+      // that isn't being caught as an error.
+      console.error('API call succeeded but returned no text. Full response:', JSON.stringify(result, null, 2));
+      return 'The model returned a response, but it contained no text. This may be due to a content filter.';
   }
   
   return text; 
