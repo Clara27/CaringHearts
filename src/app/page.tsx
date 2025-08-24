@@ -12,7 +12,6 @@ import { Footer } from "@/components/footer";
 import { StickyEmergencyButton } from "@/components/sticky-emergency-button";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
 import { BackToTopButton } from "@/components/back-to-top-button";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Chat } from "@/components/chat";
 
 const services = [
@@ -129,7 +128,6 @@ export default function Home() {
     <div className="flex flex-col min-h-dvh bg-background text-foreground">
       <Header />
       <main className="flex-grow pt-20">
-       <Breadcrumbs userType="family" />
         <section className="relative w-full h-[calc(100dvh-5rem)] min-h-[640px] flex items-center justify-center">
           <div className="absolute inset-0 z-0 overflow-hidden">
             <video

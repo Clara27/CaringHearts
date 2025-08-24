@@ -14,7 +14,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { Breadcrumbs } from './breadcrumbs';
 
 const assessmentSchema = z.object({
   mobility: z.string().min(1, 'Please select a mobility level.'),
@@ -109,7 +108,6 @@ export function CareAssessmentTool() {
   return (
     <Card className="w-full max-w-3xl mx-auto shadow-2xl">
       <CardHeader>
-        <Breadcrumbs items={breadcrumbItems} isProgressIndicator />
         <CardTitle className="text-center text-3xl font-headline pt-4">{steps[currentStep].title}</CardTitle>
       </CardHeader>
 
