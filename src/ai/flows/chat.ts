@@ -16,7 +16,7 @@ export async function chat(message: string): Promise<string> {
       });
       output = result.output;
       
-  } catch (error) {
+  } catch (error: any) {
       // 🚨 CRITICAL: Log the full error here. This is what you need.
       console.error('API Call Failed with Error:', error);
       
