@@ -7,7 +7,7 @@ import {ai} from '@/ai/genkit';
 export async function chat(message: string): Promise<string> {
   try {
     const {output} = await ai.generate({
-      model: 'googleai/googleai/gemini-pro',
+      model: 'googleai/gemini-pro',
       prompt: message,
     });
 
